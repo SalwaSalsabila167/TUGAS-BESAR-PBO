@@ -1,0 +1,9 @@
+BIZFLOW - VERSI DATABASE SQLITE
+
+Versi ini menggunakan database SQLite lokal. Laragon dan MySQL tidak diperlukan untuk menjalankan aplikasi.
+
+Database awal yang berisi data hasil ekspor tersimpan di folder data/bizflow.db. Saat pertama dijalankan, aplikasi menyalin database tersebut ke folder %LOCALAPPDATA%\BizFlow\bizflow.db agar data dapat diperbarui tanpa hak administrator.
+
+Jalankan dari lingkungan Python: python main.py
+
+Catatan: Jangan menghapus database MySQL lama sampai seluruh fitur aplikasi diuji pada komputer pengembangan.

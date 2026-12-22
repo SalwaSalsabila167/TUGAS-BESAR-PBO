@@ -1,0 +1,20 @@
+PANDUAN MEMBUAT INSTALLER BIZFLOW (WINDOWS)
+
+PENTING: Paket ini adalah kit build. File installer .exe dibuat di komputer Windows Anda, bukan di lingkungan ini.
+
+1. Pastikan Python yang sama dengan yang dipakai menjalankan BizFlow sudah terpasang.
+2. Ekstrak folder BizFlow_Installer_Kit ke lokasi kerja.
+3. Klik dua kali BUAT_INSTALLER.bat dan tunggu sampai selesai.
+4. Jika berhasil, akan muncul folder dist\BizFlow.
+5. Instal Inno Setup dari situs resminya: https://jrsoftware.org/isinfo.php
+6. Buka BizFlow_Setup.iss dengan Inno Setup Compiler, lalu pilih Compile.
+7. Installer jadi di folder installer dengan nama BizFlow_Setup_1.0.0.exe.
+
+CATATAN:
+- Gunakan Windows 10/11 64-bit untuk build.
+- Saat build pertama, koneksi internet diperlukan untuk memasang paket Python.
+- Pengguna akhir tidak perlu memasang Python, Laragon, atau MySQL.
+- Database aktif disimpan di %LOCALAPPDATA%\BizFlow\bizflow.db dan tidak ikut terhapus saat aplikasi diperbarui.
+- Database awal dari folder data akan disalin otomatis saat aplikasi pertama kali dijalankan.
+- Jika WebView2 Runtime belum tersedia di PC tujuan, pasang Microsoft Edge WebView2 Runtime. Windows 11 biasanya sudah memilikinya.
+- Uji installer pada akun Windows lain/PC lain sebelum dikumpulkan.
