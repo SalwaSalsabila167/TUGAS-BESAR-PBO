@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizFlow | Laporan</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">B</div>
+            <h2>BizFlow</h2>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <a href="/dashboard" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Dashboard</span></a>
+        <a href="/kategori" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Kategori</span></a>
+        <a href="/produk" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg><span>Produk</span></a>
+        <a href="/pelanggan" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Pelanggan</span></a>
+        <a href="/penjualan" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h9.5a1 1 0 001-.8L21 7H6"/></svg><span>Penjualan</span></a>
+        <a href="/stok" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4"/><path d="M16 20V4M12 16l4 4 4-4"/></svg><span>Mutasi Stok</span></a>
+        <a href="/laporan" class="nav-link active"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/></svg><span>Laporan</span></a>
+        <a href="/pengguna" class="nav-link" id="adminMenu" style="display:none;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.9.2 5 2 5 4.8"/></svg><span>Pengguna</span></a>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">AKUN</div>
+            <button class="nav-link" id="logoutButton"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Keluar</span></button>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="topbar-title">Business Management System</div>
+            <div class="topbar-actions">
+                <span class="topbar-bell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/></svg></span>
+                <span class="topbar-divider"></span>
+                <span class="user-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><strong id="userName">Admin</strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">BIZFLOW • LAPORAN</span>
+                    <h2>Laporan Bisnis</h2>
+                    <p>Pantau hasil penjualan dan persediaan toko.</p>
+                </div>
+            </div>
+
+            <section class="form-card">
+                <h3>Filter Laporan Penjualan</h3>
+                <p style="color:#92979B; margin:8px 0 16px;">
+                    Pilih periode laporan atau tentukan tanggal sendiri.
+                </p>
+
+                <div class="form-actions" style="margin-bottom:20px;">
+                    <button type="button" class="btn-secondary" data-periode="hari">
+                        Hari Ini
+                    </button>
+
+                    <button type="button" class="btn-secondary" data-periode="7hari">
+                        7 Hari Terakhir
+                    </button>
+
+                    <button type="button" class="btn-secondary" data-periode="bulan">
+                        Bulan Ini
+                    </button>
+
+                    <button type="button" class="btn-secondary" data-periode="lalu">
+                        Bulan Lalu
+                    </button>
+
+                    <button type="button" class="btn-secondary" data-periode="tahun">
+                        Tahun Ini
+                    </button>
+
+                    <button type="button" class="btn-secondary" data-periode="semua">
+                        Semua Periode
+                    </button>
+                </div>
+
+                <div class="form-grid">
+                    <div>
+                        <label for="laporanMulai">Tanggal Mulai</label>
+                        <input type="date" id="laporanMulai">
+                    </div>
+
+                    <div>
+                        <label for="laporanSelesai">Tanggal Selesai</label>
+                        <input type="date" id="laporanSelesai">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-primary" id="cariLaporan">
+                        Tampilkan Laporan Penjualan
+                    </button>
+
+                    <button type="button" class="btn-secondary" id="laporanStokButton">
+                        Tampilkan Laporan Stok
+                    </button>
+                </div>
+
+                <div id="laporanRingkasan" style="margin-top:20px;"></div>
+            </section>
+
+            <section class="panel">
+                <h3 id="judulHasilLaporan">Hasil Laporan Penjualan</h3>
+
+                <div class="table-wrap">
+                    <div class="search-box">
+                        <input type="search" id="cariLaporanTabel"
+                            placeholder="Cari data pada laporan..."
+                            autocomplete="off">
+                    </div>
+
+                    <table>
+                        <thead id="laporanHead"></thead>
+                        <tbody id="laporanTable">
+                            <tr>
+                                <td class="empty">
+                                    Pilih periode untuk menampilkan laporan.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="/static/app.js"></script>
+
+<script>
+function formatTanggalLokal(date) {
+    const tahun = date.getFullYear();
+    const bulan = String(date.getMonth() + 1).padStart(2, "0");
+    const hari = String(date.getDate()).padStart(2, "0");
+
+    return `${tahun}-${bulan}-${hari}`;
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const tombolPeriode = document.querySelectorAll("[data-periode]");
+    const inputMulai = document.getElementById("laporanMulai");
+    const inputSelesai = document.getElementById("laporanSelesai");
+
+    tombolPeriode.forEach(tombol => {
+        tombol.addEventListener("click", async function () {
+            const sekarang = new Date();
+            const hariIni = new Date(
+                sekarang.getFullYear(),
+                sekarang.getMonth(),
+                sekarang.getDate()
+            );
+
+            let mulai = new Date(hariIni);
+            let selesai = new Date(hariIni);
+
+            const periode = this.dataset.periode;
+
+            switch (periode) {
+                case "hari":
+                    break;
+
+                case "7hari":
+                    mulai.setDate(mulai.getDate() - 6);
+                    break;
+
+                case "bulan":
+                    mulai = new Date(
+                        sekarang.getFullYear(),
+                        sekarang.getMonth(),
+                        1
+                    );
+                    break;
+
+                case "lalu":
+                    mulai = new Date(
+                        sekarang.getFullYear(),
+                        sekarang.getMonth() - 1,
+                        1
+                    );
+
+                    selesai = new Date(
+                        sekarang.getFullYear(),
+                        sekarang.getMonth(),
+                        0
+                    );
+                    break;
+
+                case "tahun":
+                    mulai = new Date(
+                        sekarang.getFullYear(),
+                        0,
+                        1
+                    );
+                    break;
+
+                case "semua":
+                    mulai = new Date(2000, 0, 1);
+                    break;
+            }
+
+            inputMulai.value = formatTanggalLokal(mulai);
+            inputSelesai.value = formatTanggalLokal(selesai);
+
+            if (typeof cariLaporan === "function") {
+                await cariLaporan();
+            }
+        });
+    });
+
+    async function tampilkanMenuAdmin() {
+        try {
+            const response = await fetch("/api/session", {
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) return;
+
+            const data = await response.json();
+            const user = data.user || data;
+
+            if (user.role === "admin") {
+                document.getElementById("adminMenu").style.display = "flex";
+            }
+        } catch (error) {
+            console.error("Gagal memeriksa akses pengguna:", error);
+        }
+    }
+
+    tampilkanMenuAdmin();
+});
+</script>
+
+</body>
+</html>

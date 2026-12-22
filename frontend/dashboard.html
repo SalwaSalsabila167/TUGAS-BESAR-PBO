@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | BizFlow</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">B</div>
+            <h2>BizFlow</h2>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <a href="/dashboard" class="nav-link active"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Dashboard</span></a>
+        <a href="/kategori" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Kategori</span></a>
+        <a href="/produk" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg><span>Produk</span></a>
+        <a href="/pelanggan" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Pelanggan</span></a>
+        <a href="/penjualan" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h9.5a1 1 0 001-.8L21 7H6"/></svg><span>Penjualan</span></a>
+        <a href="/stok" class="nav-link" data-admin-menu><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4"/><path d="M16 20V4M12 16l4 4 4-4"/></svg><span>Mutasi Stok</span></a>
+        <a href="/laporan" class="nav-link" data-admin-menu><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/></svg><span>Laporan</span></a>
+        <a href="/pengguna" class="nav-link" data-admin-menu><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.9.2 5 2 5 4.8"/></svg><span>Pengguna</span></a>
+
+        <div class="sidebar-bottom">
+            <div class="user-area">
+                <div class="avatar" id="avatar">U</div>
+                <div class="user-copy">
+                    <div class="user-name" id="userName">Administrator</div>
+                    <div class="user-role" id="userRole">Administrator</div>
+                </div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+        </div>
+    </aside>
+
+<main class="main-area">
+
+<header class="topbar">
+    <div class="topbar-title">Business Management System</div>
+
+    <div class="topbar-actions">
+        <input
+            class="search"
+            type="search"
+            placeholder="Cari produk, pelanggan, atau transaksi..."
+        >
+
+        <span class="topbar-bell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/></svg></span>
+        <span class="topbar-divider"></span>
+        <span class="user-chip profile" id="topUser">Administrator⌄</span>
+    </div>
+</header>
+
+<section class="content">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">BIZFLOW • BUSINESS OVERVIEW</span>
+            <h1>Dashboard</h1>
+            <p id="welcomeText">
+                Selamat datang! Kelola aktivitas bisnis Anda melalui BizFlow.
+            </p>
+        </div>
+
+        <div class="date-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="today"></span></div>
+    </div>
+
+    <section class="welcome">
+        <small>WELCOME TO BIZFLOW</small>
+        <h2>Kelola bisnis dengan lebih mudah.</h2>
+        <p>Pantau produk, penjualan, stok, dan laporan dalam satu sistem.</p>
+        <svg class="welcome-art" viewBox="0 0 150 120" aria-hidden="true"><path d="M22 44l8-26h78l8 26"/><path d="M22 44c0 7 5.5 10 11 10s11-3 11-10c0 7 5.5 10 11 10s11-3 11-10c0 7 5.5 10 11 10s11-3 11-10c0 7 5.5 10 11 10s11-3 11-10"/><path d="M30 54v52h80V54"/><rect x="40" y="66" width="30" height="40" rx="2"/><path d="M80 66h20v22H80z"/><path d="M14 106h112"/><path d="M112 70h22l-2 36h-18z"/><path d="M118 70c0-8 10-8 10 0"/></svg>
+    </section>
+
+    <section class="stats">
+
+        <article class="stat">
+            <div class="stat-top">
+                <span>Total Penjualan Hari Ini</span>
+                <span class="stat-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="stat-body">
+                <span class="stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h6.5a4 4 0 010 8H6"/><path d="M6 4v16M6 12h5l5 8"/></svg></span>
+                <div>
+                    <div class="stat-value" id="statSales">Rp0</div>
+                    <div class="stat-note">Ringkasan pendapatan</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="stat">
+            <div class="stat-top">
+                <span>Total Transaksi Hari Ini</span>
+                <span class="stat-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="stat-body">
+                <span class="stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg></span>
+                <div>
+                    <div class="stat-value" id="statTransactions">0</div>
+                    <div class="stat-note">Transaksi tercatat</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="stat">
+            <div class="stat-top">
+                <span>Total Produk</span>
+                <span class="stat-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="stat-body">
+                <span class="stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg></span>
+                <div>
+                    <div class="stat-value" id="statProducts">0</div>
+                    <div class="stat-note">Data produk terdaftar</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="stat">
+            <div class="stat-top">
+                <span>Stok Menipis</span>
+                <span class="stat-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="stat-body">
+                <span class="stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v5M12 17.5h.01"/></svg></span>
+                <div>
+                    <div class="stat-value" id="statLowStock">0</div>
+                    <div class="stat-note">Produk perlu diperiksa</div>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="lower">
+
+        <article class="panel">
+            <div class="panel-head">
+                <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/></svg>Grafik Penjualan</h3>
+                <a href="/laporan" data-admin-menu>Lihat laporan →</a>
+            </div>
+
+            <div class="chart" id="salesChart">
+                <p class="empty-note">Memuat grafik...</p>
+            </div>
+
+            <p class="chart-caption" id="chartCaption">
+                Penjualan 7 hari terakhir
+            </p>
+        </article>
+
+        <article class="panel">
+            <div class="panel-head">
+                <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z"/></svg>Produk Terlaris</h3>
+                <a href="/produk">Lihat semua →</a>
+            </div>
+
+            <div id="topProducts" class="product-list">
+                <p class="empty-note">Memuat produk terlaris...</p>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-head">
+                <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>Transaksi Terbaru</h3>
+                <a href="/penjualan">Lihat semua →</a>
+            </div>
+
+            <div class="table-wrap">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Nomor</th>
+                            <th>Pelanggan</th>
+                            <th>Tanggal</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentTransactions">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                Memuat transaksi...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+    </section>
+
+</section>
+</main>
+</div>
+
+<script>
+const today = new Date();
+
+document.getElementById("today").textContent =
+    today.toLocaleDateString("id-ID", {
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    });
+
+async function loadUser() {
+    try {
+        const response = await fetch("/api/session", {
+            credentials:"same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const user = data.user || data;
+
+        const name =
+            user.nama || user.name || user.username || "Administrator";
+
+        const role = user.role || "kasir";
+
+        document.getElementById("userName").textContent = name;
+        document.getElementById("topUser").textContent = name + "⌄";
+
+        document.getElementById("avatar").textContent =
+            name.trim().charAt(0).toUpperCase();
+
+        document.getElementById("userRole").textContent =
+            role === "admin" ? "Administrator" : "Kasir";
+
+        document.getElementById("welcomeText").textContent =
+            "Selamat datang, " + name +
+            "! Kelola aktivitas bisnis Anda melalui BizFlow.";
+
+        // Menu khusus Admin
+        document.querySelectorAll("[data-admin-menu]").forEach(menu => {
+            menu.style.display =
+                role === "admin" ? "flex" : "none";
+        });
+
+    } catch (error) {
+        console.warn("Data sesi belum dapat dimuat:", error);
+    }
+}
+
+loadUser();
+</script>
+
+<script src="/static/app.js"></script>
+
+<script>
+// Dashboard
+window.muatDashboard = async function() {
+
+    const hasil = await api("/api/dashboard");
+    const data = hasil.data;
+
+    $("statSales").textContent =
+        rupiah(data.total_penjualan);
+
+    $("statTransactions").textContent =
+        data.jumlah_transaksi;
+
+    $("statProducts").textContent =
+        data.jumlah_produk;
+
+    $("statLowStock").textContent =
+        data.stok_menipis;
+
+    // Transaksi terbaru
+    const transaksi = data.transaksi_terbaru || [];
+
+    $("recentTransactions").innerHTML = transaksi.length
+        ? transaksi.map(row => `
+            <tr>
+                <td>${safe(row.nomor_penjualan)}</td>
+                <td>${safe(row.nama_pelanggan || "Umum")}</td>
+                <td>${tanggal(row.tanggal_penjualan)}</td>
+                <td>${rupiah(row.total_penjualan)}</td>
+            </tr>
+        `).join("")
+        : `
+            <tr>
+                <td colspan="4" class="empty">
+                    Belum ada transaksi.
+                </td>
+            </tr>
+        `;
+
+    // Grafik penjualan 7 hari terakhir
+    const grafik = data.grafik_penjualan || [];
+    const petaGrafik = {};
+
+    grafik.forEach(row => {
+        petaGrafik[String(row.tanggal).slice(0,10)] =
+            Number(row.total) || 0;
+    });
+
+    const hariNama = [
+        "Min","Sen","Sel","Rab","Kam","Jum","Sab"
+    ];
+
+    const daftarHari = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const d = new Date();
+        d.setHours(0,0,0,0);
+        d.setDate(d.getDate() - i);
+
+        const key = [
+            d.getFullYear(),
+            String(d.getMonth()+1).padStart(2,"0"),
+            String(d.getDate()).padStart(2,"0")
+        ].join("-");
+
+        daftarHari.push({
+            tanggal:key,
+            nama:hariNama[d.getDay()],
+            total:petaGrafik[key] || 0
+        });
+    }
+
+    const maksimum = Math.max(
+        ...daftarHari.map(x => x.total),
+        0
+    );
+
+    $("salesChart").innerHTML = daftarHari.map(item => {
+
+        const tinggi = maksimum > 0
+            ? item.total / maksimum * 100
+            : 0;
+
+        return `
+            <div
+                class="bar-wrap"
+                title="${item.tanggal}: ${rupiah(item.total)}"
+            >
+                <div
+                    class="bar"
+                    style="height:${tinggi}%"
+                ></div>
+                <span>${item.nama}</span>
+            </div>
+        `;
+    }).join("");
+
+    $("chartCaption").textContent =
+        "Penjualan 7 hari terakhir • Total: " +
+        rupiah(daftarHari.reduce((sum,x) => sum+x.total,0));
+
+    // Produk terlaris
+    const produk = data.produk_terlaris || [];
+
+    $("topProducts").innerHTML = produk.length
+        ? produk.map((item,index) => `
+            <div class="product-item">
+                <div class="product-rank">${index+1}</div>
+
+                <div class="product-info">
+                    <div class="product-name">
+                        ${safe(item.nama_produk)}
+                    </div>
+
+                    <div class="product-quantity">
+                        ${Number(item.jumlah_terjual)||0} pcs terjual
+                    </div>
+                </div>
+
+                <div class="product-revenue">
+                    ${rupiah(item.total_penjualan)}
+                </div>
+            </div>
+        `).join("")
+        : `
+            <p class="empty-note">
+                Belum ada data produk terjual.
+            </p>
+        `;
+};
+</script>
+
+</body>
+</html>

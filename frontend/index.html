@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizFlow | Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+
+    <main class="login-wrapper">
+
+        <section class="login-brand">
+            <div class="brand-logo">B</div>
+
+            <h1>BizFlow</h1>
+            <p>Business Management System</p>
+
+            <div class="brand-illustration"><svg viewBox="0 0 150 120" aria-hidden="true"><path d="M22 44l8-26h78l8 26"/><path d="M22 44c0 7 5.5 10 11 10s11-3 11-10c0 7 5.5 10 11 10s11-3 11-10c0 7 5.5 10 11 10s11-3 11-10c0 7 5.5 10 11 10s11-3 11-10"/><path d="M30 54v52h80V54"/><rect x="40" y="66" width="30" height="40" rx="2"/><path d="M80 66h20v22H80z"/><path d="M14 106h112"/><path d="M112 70h22l-2 36h-18z"/><path d="M118 70c0-8 10-8 10 0"/></svg></div>
+
+            <h2>Kelola Bisnis Lebih Mudah</h2>
+
+            <p class="brand-description">
+                Satu sistem untuk membantu mengelola produk,
+                pelanggan, transaksi, persediaan, dan laporan
+                toko dalam satu aplikasi.
+            </p>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-content">
+
+                <span class="eyebrow">SELAMAT DATANG</span>
+
+                <h2>Masuk ke BizFlow</h2>
+
+                <p class="muted">
+                    Silakan masuk menggunakan akun yang telah terdaftar.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Masukkan username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" class="btn-primary full" id="loginButton">
+                        Masuk ke Dashboard
+                    </button>
+
+                    <p id="loginMessage" class="form-message"></p>
+
+                </form>
+
+<div class="login-help">
+
+    <button
+        type="button"
+        class="help-link"
+        id="tambahAkun"
+    >
+        + Tambahkan Akun
+    </button>
+
+    <button
+        type="button"
+        class="help-link"
+        id="lupaPassword"
+    >
+        Lupa Kata Sandi?
+    </button>
+
+</div>
+
+<div
+    id="helpMessage"
+    class="help-message"
+    role="status"
+    aria-live="polite"
+></div>
+
+                <p class="login-footer">
+                    BizFlow · Business Management System
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loginForm = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("loginMessage");
+
+const tambahAkun = document.getElementById("tambahAkun");
+const lupaPassword = document.getElementById("lupaPassword");
+const helpMessage = document.getElementById("helpMessage");
+
+function tampilkanBantuan(judul, isi) {
+    helpMessage.innerHTML = `
+        <strong>${judul}</strong>
+        <span>${isi}</span>
+    `;
+
+    helpMessage.classList.add("show");
+}
+
+tambahAkun.addEventListener("click", function () {
+    tampilkanBantuan(
+        "Pembuatan Akun",
+        "Akun BizFlow hanya dapat dibuat oleh administrator. Silakan hubungi admin untuk mendapatkan username dan password."
+    );
+});
+
+lupaPassword.addEventListener("click", function () {
+    tampilkanBantuan(
+        "Lupa Kata Sandi?",
+        "Silakan hubungi administrator BizFlow untuk mendapatkan bantuan pengaturan ulang password."
+    );
+});
+
+
+    if (!loginForm || !button || !message) {
+        console.error("Elemen login tidak ditemukan.");
+        return;
+    }
+
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!username || !password) {
+            message.textContent = "Username dan password wajib diisi.";
+            message.className = "form-message error";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Memeriksa akun...";
+
+        message.textContent = "";
+        message.className = "form-message";
+
+        try {
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Username atau password salah."
+                );
+            }
+
+            message.textContent = "Login berhasil. Membuka dashboard...";
+            message.className = "form-message success";
+
+            button.textContent = "Login berhasil";
+
+            window.location.replace("/dashboard");
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            message.textContent =
+                error.message || "Tidak dapat terhubung ke server.";
+
+            message.className = "form-message error";
+
+            button.disabled = false;
+            button.textContent = "Masuk ke Dashboard";
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
